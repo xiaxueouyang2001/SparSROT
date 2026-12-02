@@ -1,0 +1,47 @@
+{
+  "experiment": "all",
+  "paths": {
+    "clip_checkpoint": "data/ViT-B-16.pt",
+    "voc_images": "data/VOCdevkit/VOC2007/JPEGImages",
+    "voc_split": "data/splits/voc2007_test_cls.txt",
+    "coco_images": "data/coco2014/val2014",
+    "coco_split": "data/splits/coco2014_val_cls.txt",
+    "feature_cache": "data/feature_cache",
+    "category_pool_manifest": "data/category_pool/pilot_manifest.json",
+    "category_pool_captions": "data/category_pool/caption_features.npz",
+    "category_pool_patches": "data/category_pool/patch_cache_200",
+    "output": "outputs/multi_label_classification"
+  },
+  "parameters": {
+    "epsilon": 0.001,
+    "lambda": 0.01,
+    "damping": 1.0,
+    "max_iter": 1000,
+    "stop_thr": 1e-6,
+    "prompt_set": "curated8",
+    "seeds": [0, 1, 2]
+  },
+  "classification": {
+    "datasets": ["voc2007", "coco2014"],
+    "methods": ["GlobalCLIP", "DenseSROT", "SparSROT", "OT", "MeanPatch"],
+    "objective": "debiased_full",
+    "sparse_budget_s0": [1.0, 2.0]
+  },
+  "category_pool": {
+    "class_name": "cat",
+    "caption_kind": "filtered",
+    "captions": 2048,
+    "images": 200,
+    "objective": "cross_srot",
+    "sparsrot_budget_s0": 0.18,
+    "methods": ["DenseSROT", "SparSROT", "Trunc-SROT", "Nys-SROT", "FeatSROT"],
+    "equal_budget_rank": 3,
+    "sensitivity_rank": 200,
+    "block_rows": 16
+  },
+  "execution": {
+    "device": "auto",
+    "workers": 32,
+    "blas_threads_per_worker": 1
+  }
+}

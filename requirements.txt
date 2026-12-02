@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+matplotlib
+torch
+torchvision
+Pillow
+tqdm
+ftfy
+regex
+setuptools
